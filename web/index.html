@@ -1,0 +1,41 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>水果捏捏</title>
+<style>
+*{box-sizing:border-box}body{height:100vh;margin:0;color:#433225;background:radial-gradient(ellipse at 36% 22%,#fffdf5,#f5ecdd 65%,#e3d2bb);font:14px system-ui;overflow:hidden;user-select:none}canvas{position:fixed;inset:0;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}header,footer,aside{position:fixed;z-index:1}header{top:4%;left:4%;right:4%;display:flex;align-items:center;gap:10px}b{font-size:22px;letter-spacing:2px;margin-right:auto}small{color:#956643;letter-spacing:3px;font:italic 18px Georgia}button{font:inherit;color:inherit;background:#fff9;border:1px solid #ffffffb0;border-radius:40px;padding:12px 19px;cursor:pointer;box-shadow:0 4px 18px #5834000a}button:hover{background:white}footer{bottom:4%;width:100%;text-align:center;pointer-events:none}footer button{pointer-events:auto;background:#37281d;color:white;padding:14px 30px;font-weight:600;font-size:16px}footer button:hover{background:#694526}p{margin:12px 0;color:#775b42}aside{left:4%;bottom:5%;width:16%}video{width:100%;transform:scaleX(-1);border-radius:18px}dialog{border:none;border-radius:26px;padding:32px;color:inherit;background:#fffaf1;line-height:1.8;max-width:min(440px,94vw)}dialog::backdrop{background:#37281d55} @media(max-width:650px){small{display:none}button{padding:9px}b{font-size:17px}p{font-size:12px}aside{bottom:24%}}
+
+dialog{width:390px;padding:26px;line-height:1.55}
+dialog h2{font-size:21px;margin:0 0 12px}
+dialog table{width:100%;border-collapse:collapse;text-align:left}
+dialog th,dialog td{padding:10px 0;border-bottom:1px solid #eddcca}
+dialog th{font-size:13px;color:#775b42}
+dialog td:last-child{color:#61731b;font-weight:600}
+dialog td:first-child span{display:inline-block;width:32px;font:21px "Apple Color Emoji",system-ui;vertical-align:middle}
+@media(max-width:380px){dialog table{font-size:13px}dialog td:first-child span{width:25px;font-size:18px}}
+dialog p{font-size:13px;margin:15px 0}
+dialog button{background:#422c1e;color:white;width:100%;padding:10px}
+dialog button:hover{background:#744224}
+#count{font-variant-numeric:tabular-nums}
+#reset{background:#fff5e1;color:#934315}
+@media(max-width:500px){header{flex-wrap:wrap;gap:6px;font-size:12px}dialog{padding:18px}#count{margin-left:auto}}
+nav{display:flex;gap:3px;background:#fff9;padding:4px;border-radius:36px;margin-right:auto}
+nav button{box-shadow:none;border:0;background:transparent;font-weight:600;padding:11px 16px}
+nav button:before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;background:#ff9217;margin-right:7px}
+nav button:nth-child(2):before{background:#ee6450;box-shadow:0 0 0 2px #57864c}
+nav button:last-child:before{background:#aed13d}
+nav button[aria-pressed=true]{background:#402e21;color:white}
+@media(max-width:760px){header{top:12px;flex-wrap:wrap;justify-content:center;gap:6px;font-size:12px}nav{margin:0 10%;flex:none}header>button{padding:8px}#count{margin:0}footer{bottom:8px}}
+</style>
+<header><nav aria-label="切换水果"><button disabled aria-pressed="true">橙子</button><button disabled>西瓜</button><button disabled>阳光青提</button></nav><button id="guide">怎么玩</button><button id="sound">声音 开</button><span id="count" aria-live="polite"></span><button id="reset" hidden>↻ 一键恢复</button></header>
+<aside><video muted playsinline hidden></video></aside>
+<footer><button id="cam">开启摄像头</button><p id="msg">正在准备水果…</p></footer>
+<dialog aria-labelledby="help"><h2 id="help">怎么玩</h2>
+<table>
+<thead><tr><th scope="col">你的手势</th><th scope="col">水果的反应</th></tr></thead>
+<tbody>
+<tr><td><span>🖐</span>张开手掌</td><td>准备、松开</td></tr>
+<tr><td><span>☝️</span>弯曲食指</td><td>按压青提</td></tr>
+<tr><td><span>🤏</span>拇指与任意一指捏合</td><td>捏破薄皮</td></tr>
+<tr><td><span>👐</span>捏住向两侧拉</td><td>拉扯果肉</td></tr>
+<tr><td><span>✊</span>五指收拢</td><td>揉成青提软团</td></tr>
+</tbody></table>
+<p id="helpText"></p><form method="dialog"><button>知道了</button></form></dialog>
+<script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js"}}</script><script type=module src="app.js"></script></html>

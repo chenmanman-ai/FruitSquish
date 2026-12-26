@@ -1,0 +1,11 @@
+.DS_Store
+__pycache__/
+*.zip
+*.mov
+*.mp4
+*.blend*
+*.avi
+*.webm
+*.mkv
+*.m4v
+.env*
