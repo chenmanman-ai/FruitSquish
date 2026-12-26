@@ -5,3 +5,7 @@
 - Hand geometry adapted from the [MakeHuman base mesh](https://github.com/makehumancommunity/makehuman/blob/master/makehuman/data/3dobjs/base.obj), released under CC0 in September 2020. Copyright (C) 2020 Data Collection AB, Joel Palmius and Jonas Hauquier.
 
 The generated offline HTML packages the same dependencies, rewriting module URLs for offline use. Retain these notices when redistributing.
+
+## Orange sound effects
+
+`web/soft.wav` and `web/snap.wav` are short effects extracted from a recording. They are not covered by the project MIT license. To replace them with procedural effects, run `python3 orange_audio.py` followed by `python3 build.py`.

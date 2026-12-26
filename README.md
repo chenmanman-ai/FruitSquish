@@ -37,10 +37,10 @@
 | `web/orange.js`、`web/pulp.js` | 橙瓣、果肉与揉合 |
 | `web/watermelon/fractures.js` | 西瓜裂纹路径、开口及瓜皮断面 |
 | `web/grape/index.js`、`layout.json` | 青提布局、触碰范围与形变 |
-| `orange_audio.py` | 重新合成橙子按压和破裂声 |
+| `web/soft.wav`、`web/snap.wav` | 橙子按压声和破裂声，与本地定版一致。运行 `orange_audio.py` 会用合成声覆盖这两个文件 |
 
 想分享网页版，可以 Fork 后在 Settings → Pages 选择从 main 分支根目录发布。项目包含浏览器运行所需的模型及依赖，不包含 Blender 工程或参考视频。
 
 ## 许可
 
-原创代码与原创资源采用 [MIT](LICENSE)。外部依赖和模型保留各自的许可，见 [第三方说明](THIRD_PARTY.md)。
+原创代码与原创资源采用 [MIT](LICENSE)。录屏提取的两段橙子音效不在 MIT 授权范围内。外部依赖和模型保留各自的许可，见 [第三方说明](THIRD_PARTY.md)。
