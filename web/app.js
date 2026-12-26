@@ -95,7 +95,8 @@ function track(id,raw,now){
  h.bend=h.bend.map((v,i)=>v*.43+curl[i]*.57)
  // Keep a partially curled neighbouring finger from cancelling an index press.
  const indexPress=h.ready&&!h.full&&(h.solo||folded<=1)&&gap>.44&&h.pinch<.18
- const bend=fruit.padContact ? (indexPress?clamp((angle-.18)/1.06):0)
+ if(fruit.padContact&&h.ready&&!h.solo&&folded>=2&&curl[1]>.45)h.full=true
+ const bend=fruit.padContact ? (indexPress?clamp((angle-.18)/.92):0)
   : h.ready&&(h.solo||folded===0)&&gap>.52?flex:0
  h.flex+=.58*(bend-h.flex)
  let grip=h.ready&&!h.solo?clamp(preview?(.49-gap)/.31:(.57-gap)/.37):0
@@ -230,11 +231,11 @@ function grapePads(h,side,pads,rig,tips,force,peak,active,drag,grip){
   const q=tips[i].add(h.assist)
   const mark=h.marks[i],f=force[i]
   const base=q.clone().sub(drag)
-  const hit=f>.1?fruit.padContact(base,single&&i===1?.18:.125):undefined
+  const hit=f>.1?fruit.padContact(base,single&&i===1?.23:.18):undefined
   const surface=hit&&!drag.lengthSq()?hit.point.z:fruit.height(q)
   h.targets??=[]
-  if(f<.23||(!h.pull&&f<=.74))h.targets[i]=undefined
-  else if(f>.74&&h.targets[i]===undefined)h.targets[i]=hit?.id
+  if(f<.23||(!h.pull&&f<=.60))h.targets[i]=undefined
+  else if(f>.60&&h.targets[i]===undefined)h.targets[i]=hit?.id
   // Keep the contact under the pad during a drag, not at the displaced tip.
   const origin=h.targets[i]??hit?.id
   mark.visible=surface!==undefined;mark.position.set(q.x,q.y,(surface??0)+.012)
@@ -242,7 +243,7 @@ function grapePads(h,side,pads,rig,tips,force,peak,active,drag,grip){
   if(f>.012)pads.push({single:single&&i===1,origin,q:base,force:f,drag,hand:true,side,digit:i,input:h,motion:h.points[9],stamp:h.last})
  }
  // A pinch in empty space may still move onto a berry before grabbing.
- if(grip>.74&&!h.pull&&h.points[9]&&h.targets.some(id=>id!==undefined)){
+ if(grip>.60&&!h.pull&&h.points[9]&&h.targets.some(id=>id!==undefined)){
   h.pull=h.points[9].clone()
   h.anchor=h.pull.clone()
  }
@@ -305,7 +306,11 @@ function fracture(q,pads){
 }
 function deform(pads,dt){
  // Check the original pad position, so a pull can extend beyond the fruit.
- const held=pads.some(p=>p.force>=.23)
+ const grape=!!fruit.padContact
+ // Relaxed neighbouring fingers should not block the next press.
+ const held=pads.some(p=>grape&&p.hand&&p.input
+  ? max(p.input.flex,p.input.pinch,p.input.full?p.force:0)>=.31
+  : p.force>=.23)
  if(!fruit.padContact){
   pads=pads.filter(p=>{
    if(!p.hand)return true
@@ -325,15 +330,21 @@ function deform(pads,dt){
  }
  let hit=null,peak=0
  for(const pad of pads)if(pad.force>peak||(!fruit.padContact&&pad.force===peak&&pad.digit===1)){hit=pad;peak=pad.force}
- if(!held){quiet+=dt;stress=0;if(quiet>.14)armed=true}else quiet=0
+ if(!held){quiet+=dt;stress=0;if(quiet>(grape?.09:.14))armed=true}else quiet=0
  const pressed=pads.filter(p=>{
   const index=p.hand&&p.digit===1&&!p.strong&&p.input?.flex>.35
-  const threshold=p.single?.64:current.rind&&index?.59:.74
+  if(grape&&p.hand&&p.input){
+   const h=p.input
+   const intent=h.full?p.force>.48:p.single?h.flex>.46:p.digit<2&&h.pinch>.51
+   return intent&&(p.origin!==undefined||fruit.hitTest(p.q))
+  }
+  const threshold=current.rind&&index?.59:.74
   return p.force>threshold&&(!fruit.padContact||p.origin!==undefined||fruit.hitTest(p.q))
  })
  if(armed&&pressed.length){
   stress+=dt
-  if(stress>=(pressed.some(p=>p.single)?.16:.24)){
+  const duration=grape&&pressed.some(p=>p.hand&&p.input)?.09:.24
+  if(stress>=duration){
    if(damage<limit)fracture(hit.q,pressed)
    armed=false;stress=0
   }
